@@ -332,6 +332,8 @@ class TestResult(Base):
     time_limit_sec = Column(Integer, nullable=True)
     section = Column(String, nullable=True)
     source = Column(String, nullable=True)
+    # Full mocks only: the estimated SAT score from app.mock_scoring (sections, total).
+    scaled_score = Column(JSON, nullable=True)
     created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
 
     student = relationship("Student", back_populates="test_results")

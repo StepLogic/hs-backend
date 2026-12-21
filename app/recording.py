@@ -3,6 +3,7 @@ from datetime import date
 from sqlalchemy.orm import Session
 
 from app import crud, models, schemas
+from app.mock_scoring import score_mock
 from app.srs import score_to_quality, update_mastery
 
 
@@ -41,6 +42,10 @@ def record_answers(
     else:
         mastery_level = models.MasteryLevel.BEGINNER
 
+    scaled = None
+    if source == "mock":
+        scaled = score_mock(db, {a.question_id: a.is_correct for a in answers})
+
     # Create TestResult
     test_result_in = schemas.TestResultCreate(
         student_id=student_id,
@@ -53,6 +58,7 @@ def record_answers(
         skill_breakdown={},
         mastery_level=mastery_level,
         source=source,
+        scaled_score=scaled,
     )
     test_result = crud.create_test_result(db, test_result_in)
 

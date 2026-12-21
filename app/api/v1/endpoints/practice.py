@@ -212,6 +212,28 @@ def submit_practice(
     )
 
 
+@router.post("/mock-score")
+def mock_score(
+    payload: schemas.MockScoreRequest,
+    db: Session = Depends(get_db),
+    _user: models.User = Depends(get_current_user),
+) -> dict:
+    """Estimated SAT score for a finished full mock, graded against the bank. Saves
+    nothing: /practice/submit with source "mock" stores the same score."""
+    from app.api.v1.endpoints.assessment import answers_match
+    from app.mock_scoring import score_mock
+
+    ids = [a.question_id for a in payload.answers]
+    keys = {q.id: q.correct_answer for q in
+            db.query(models.Question).filter(models.Question.id.in_(ids)).all()}
+    graded = {a.question_id: answers_match(a.answer, keys[a.question_id])
+              for a in payload.answers if a.question_id in keys}
+    result = score_mock(db, graded) if graded else None
+    if result is None:
+        raise HTTPException(status_code=400, detail="Answers must all come from one full mock")
+    return result
+
+
 @router.post("/ai-next", response_model=schemas.AiNextResponse)
 async def ai_next(
     req: schemas.AiNextRequest,

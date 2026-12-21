@@ -75,6 +75,7 @@ MIGRATIONS = [
     ("students", "study_tip", "ALTER TABLE students ADD COLUMN IF NOT EXISTS study_tip TEXT"),
     ("students", "study_tip_at", "ALTER TABLE students ADD COLUMN IF NOT EXISTS study_tip_at TIMESTAMP WITHOUT TIME ZONE"),
     ("test_results", "source", "ALTER TABLE test_results ADD COLUMN IF NOT EXISTS source VARCHAR"),
+    ("test_results", "scaled_score", "ALTER TABLE test_results ADD COLUMN IF NOT EXISTS scaled_score JSON"),
 
     # /auth/register reads this on every sign-up, so it has to exist before alembic runs.
     ("invite_codes", "create_table", """
