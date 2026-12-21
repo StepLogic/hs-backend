@@ -237,6 +237,7 @@ class TestResultBase(BaseModel):
     time_limit_sec: Optional[int] = None
     section: Optional[str] = None
     source: Optional[str] = None
+    scaled_score: Optional[dict[str, Any]] = None
 
 
 class TestResultCreate(TestResultBase):
@@ -551,6 +552,15 @@ class PracticeSubmit(BaseModel):
     lesson_id: Optional[str] = None
     source: Optional[Source] = None
     answers: list[PracticeAnswer]
+
+
+class MockScoreAnswer(BaseModel):
+    question_id: str
+    answer: Any = None
+
+
+class MockScoreRequest(BaseModel):
+    answers: list[MockScoreAnswer] = Field(..., min_length=1, max_length=200)
 
 
 class PracticeSubmitResponse(BaseModel):
