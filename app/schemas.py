@@ -100,6 +100,8 @@ class QuestionUpdate(BaseModel):
     review_status: Optional[ReviewStatus] = None
     difficulty: Optional[Difficulty] = None
     source_test_id: Optional[str] = None
+    mock_module: Optional[str] = None
+    mock_position: Optional[int] = None
     image_url: Optional[str] = None
     image_alt: Optional[str] = None
     figure_table: Optional[dict[str, Any]] = None

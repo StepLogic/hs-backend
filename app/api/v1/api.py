@@ -1,7 +1,7 @@
 from fastapi import APIRouter
 
 from app.api.v1.endpoints import (
-    ai, analytics, assessment, goals, auth, certificates, content, courses, diagnostics, enrollments, exams, final_exams, invite_codes, learning, lessons, live, notifications, personalized, plans, practice, profiles, questions, ratings, results, roster, sat, skills, social, students, testimonials, transcripts, tutor, tutor_meetings, units, uploads, writing,
+    ai, analytics, assessment, goals, auth, certificates, content, courses, diagnostics, enrollments, exams, final_exams, invite_codes, learning, lessons, live, mocks, notifications, personalized, plans, practice, profiles, questions, ratings, results, roster, sat, skills, social, students, testimonials, transcripts, tutor, tutor_meetings, units, uploads, writing,
 )
 
 api_router = APIRouter()
@@ -17,6 +17,7 @@ api_router.include_router(transcripts.router, prefix="/transcripts", tags=["tran
 api_router.include_router(roster.router, prefix="/roster", tags=["roster"])
 api_router.include_router(skills.router, prefix="/skills", tags=["skills"])
 api_router.include_router(questions.router, prefix="/questions", tags=["questions"])
+api_router.include_router(mocks.router, prefix="/mocks", tags=["mocks"])
 api_router.include_router(final_exams.router, prefix="/courses", tags=["final_exams"])
 api_router.include_router(certificates.router, prefix="/courses", tags=["certificates"])
 api_router.include_router(certificates.list_router, prefix="/certificates", tags=["certificates"])
